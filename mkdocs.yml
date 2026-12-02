@@ -1,29 +1,62 @@
 # Fichier de configuration du site à personnaliser
 ### Configuration minimale
-site_name: Mathematiques & Physique-Chimie en lycée professionnel # Nom du site <70 caractères, apparait dans l'onglet du navigateur
-site_url: https://micklecoz.github.io/LePorsmeur_Mathematiques/ # Adresse web principale de publication du site, à modifier au format https://votre-pseudo-github.github.io/nom-depot/
+site_name: Mathématiques & Physique-Chimie en lycée professionnel # Nom du site <70 caractères, apparait dans l'onglet du navigateur
+site_url: https://micklecoz.github.io/LePorsmeur_Mathematiques/ # Adresse web principale de publication du site
 
 ### Configuration de métadonnées
-# Métadonnées de description <300 caratères, et d'auteur pour toutes les pages du site 
-site_description: Vous trouverez ici les supports numériques de la matière Mathématiques (Seconde et Premiere)
+site_description: Supports numériques de Mathématiques (Seconde, Première, Terminale) et de Physique-Chimie en lycée professionnel
 site_author: "Mickael LE COZ"
 
 ### Configuration du dépôt
-# Ajoute en haut à droite de chaque page du site, icône, nom et lien vers le dépot GitHub du projet.
-repo_url: https://micklecoz.github.io/LePorsmeur_Mathematiques/
-repo_name: 'LePorsmeur_Mathematiques' # Personnalise le nom générique "GitHub" donné par défaut au lien vers le dépot GitHub du projet.
-# edit_uri: edit/main/docs/ # Complément au chemin pour aller depuis `repo_url:` jusqu'au répertoire `docs` ;
-# Ce qui permet avec MkDocs-Material d'ajouter un bouton (crayon) d'édition du code source.md d'une page du site depuis le navigateur
-# (edit => édition avec connexion | blob, tree => lecture anonyme)
+# CORRIGÉ : repo_url pointait vers le site et non vers le dépôt GitHub
+repo_url: https://github.com/micklecoz/LePorsmeur_Mathematiques
+repo_name: 'LePorsmeur_Mathematiques' # Personnalise le nom générique "GitHub" donné par défaut au lien vers le dépot
+# edit_uri: edit/main/docs/ # Bouton (crayon) d'édition du .md d'une page depuis le navigateur
 
 
-### Configuration manuelle de la stucture de navigation
-# Dossier source, chemin relatif au fichier mkdocs.yml
+### Configuration de la structure de navigation
 docs_dir: docs
-# Structure du menu principal de navigation, chemins relatifs au dossier docs_dir
-# nav: 
-#   - La page d'accueil : index.md
-#   # Référencer vos autres pages ci-dessus...
+# NOUVEAU : menu écrit à la main (ordre logique, titres homogènes).
+# Les chemins sont relatifs au dossier docs et déduits des adresses du site :
+# si une page disparaît du menu, vérifier le nom exact du fichier dans le dossier docs.
+nav:
+  - Accueil: index.md
+  - Mathématiques:
+      - Secondes:
+          - "Séquence 1 – Statistiques": Secondes/Exemples1_Note.md
+          - "Séquence 2 – Probabilités": Secondes/Sequence_2.md
+          - "Séquence 3 – Géométrie dans l’espace": Secondes/Sequence_5.md
+          - "Séquence 4": Secondes/Sequence_4.md
+          - "Séquence 5 – Problèmes du 1er degré": Secondes/Sequence_3.md
+      - Premières:
+          - "Séquence 1 – Suites arithmétiques": Premieres/Sequence_4.md
+          - "Séquence 2 – Statistiques à 2 variables": Premieres/index.md
+          - "Séquence 3 – Probabilités": Premieres/Sequence2.md
+          - "Séquence 4 – Fonctions du second degré": Premieres/Sequence_3.md
+          - "Révision – Fonctions du second degré": Premieres/Revision.md
+      - Terminales:
+          - "Séquence 0 – Calculs commerciaux": Terminales/Sequence_0.md
+          - "Séquence 1 – Suites numériques": Terminales/Sequence_1.md
+          - "Séquence 2 – Suites géométriques": Terminales/Sequence_2.md
+          - "Séquence 3 – Probabilités": Terminales/Sequence_3.md
+  - Physique-Chimie:
+      - Seconde / Première:
+          - "Séquence 1 – Acoustique": Physique-Chimie/0-Titres.md
+          - "Séquence 2 – Optique": Physique-Chimie/Sequence_3.md
+          - "Séquence 3 – Chimie": Physique-Chimie/Sequence_2.md
+          - "Séquence 4 – Thermique": Physique-Chimie/Sequence_4.md
+      - Terminale:
+          - "Séquence 1 – Électricité": Term_Physique-Chimie/Sequence_1.md
+          - "Séquence 2 – Sécurité": Term_Physique-Chimie/Sequence_2.md
+          - "Séquence 3 – Acoustique": Term_Physique-Chimie/Sequence-3.md
+  - Co-enseignement:
+      - 1MCV:
+          - "Séquence 1": Co-enseignement/1MCV/index.md
+      - 2ASSP:
+          - "Séquence 1": Co-enseignement/2ASSP/Sequence1.md
+          - "Séquence 2": Co-enseignement/2ASSP/Sequence2.md
+  - Maths-Français: Maths-Français/Première/index.md
+  - Ma météo intérieure: MaMeteoInterieure.md
 
 # Configuration du thème https://squidfunk.github.io/mkdocs-material/creating-your-site/#configuration
 theme:
@@ -31,24 +64,22 @@ theme:
     # custom_dir: overrides #  
     font: false  # RGPD ; pas de fonte Google
     language: fr # français
-    # logo: images/gem.svg # image qui apparait dans l'en tête à gauche du titre de la page
-    # et qui est support du lien qui renvoie à la racine du site depuis toutes les pages
+    # logo: images/gem.svg
     favicon: images/4BD651FC-58F0-498A-8E2F-7AAC766CA84A.svg # LogoIO-Obsidian.png
     icon:
       logo: fontawesome/solid/gem # icone qui apparait dans l'en tête à gauche du titre de la page
-      # et qui est support du lien qui renvoie à la racine du site depuis toutes les pages
       repo: fontawesome/brands/github-alt # modifie l'icône du lien vers le dépot du projet de l'en tête
     
     # Palettes de couleurs jour/nuit, cf : https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/
     palette: 
       - scheme: default # nom du thème clair
-        # primary: purple # couleur primaire des titres, des liens, ..., à prendre dans la liste ou à personaliser dans extra.css
-        accent: cyan # couleur d'accentuation au survol des boutons, desliens, ..., à prendre dans la liste
+        # primary: purple
+        accent: cyan # couleur d'accentuation au survol des boutons, des liens, ...
         toggle: # définition du bouton pour switcher de palette
           icon: material/weather-sunny # apparence
           name: Basculer en mode sombre # message
       - scheme: slate # nom du thème sombre
-        # primary: purple # couleur primaire des titres, des liens, ..., à prendre dans la liste ou à personaliser dans extra.css
+        # primary: purple
         accent: lime
         toggle:
           icon: material/weather-night
@@ -56,42 +87,42 @@ theme:
 
     # Configuration du comportement de la navigation, cf : https://squidfunk.github.io/mkdocs-material/setup/setting-up-navigation/
     features: 
-        - navigation.instant # active XHR https://fr.wikipedia.org/wiki/XMLHttpRequest # imcompatible avec 
+        - navigation.instant # active XHR https://fr.wikipedia.org/wiki/XMLHttpRequest
         - navigation.tabs # Menu de navigation horizontal sous l'en-tête sauf sur appareil mobile
         # - navigation.tabs.sticky # Menu de navigation horizontal collant
         - navigation.top # bouton pour remonter tout en haut de la page
-        - toc.integrate # Table Of Content, table des matières intégrée dans la barre verticale de navigation
+        - navigation.footer # NOUVEAU : liens « page précédente / suivante » en bas de chaque page
+        - toc.integrate # Table des matières intégrée dans la barre verticale de navigation
         - header.autohide # masquage automatique de l'en tête du site lorsque l'on descend dans la page
-        # - navigation.indexes # incompatible avec toc.integrate https://squidfunk.github.io/mkdocs-material/setup/setting-up-navigation/#section-index-pages 
+        # - navigation.indexes # incompatible avec toc.integrate
         - navigation.expand # la barre latérale gauche développe toutes les sous-sections
-        - search.suggest #  affiche l'achèvement le plus probable pour le dernier mot qui peut être accepté avec la touche -> 
+        - search.suggest # affiche l'achèvement le plus probable pour le dernier mot
         - search.highlight # met en surbrillance toutes les occurrences après avoir suivi le lien.
-        - search.share # un clique sur le bouton de partage, copie l'URL automatiquement dans le presse-papiers.
+        - search.share # un clic sur le bouton de partage copie l'URL dans le presse-papiers.
 
 
 ### Configuration des extensions MarkDown :   
 markdown_extensions: # https://squidfunk.github.io/mkdocs-material/reference/abbreviations/
-  # extensions de la bibliothèque markdown standard
   - meta                          # Métadonnées
   - def_list                      # Listes de définition.
   - attr_list                     # Sélecteurs CSS et attributs HTML personnalisés
   - footnotes                     # Notes[^1] de bas de page.  [^1]: ma note.
-  - admonition                    # Pour permettre les admonitions de MkDocs # Boite d'avertissements  !!! info "ma remarque"
-  - toc:                          # Configuration de la table des matières générée automatiquement à partir des titres du niveau 2
-        permalink: "&lozf;"          # Ajoute un symbole lien hypertexte vers l'ancre du titre #le-titre 
-        toc_depth: 4                # Limite de la profondeur d'inclusion des titres dans la table des matières
-  - nl2br                         # Ajoute un retour à la ligne <br> après un saut de ligne simple # A activer pour admonition et si l'option "Sauts de ligne stricts" n'est pas activée dans les réglages de l'éditeur d'Obsidian
-  - mdx_breakless_lists           # Permet de commencer une liste sans faire de saut de ligne en amont en ajoutant systématiquement un saut de ligne
-  - sane_lists                    # Produit le même affichage de liste qu'Obsidian démarage au nombre indiqué au début d'une liste ordonné : https://python-markdown.github.io/extensions/sane_lists/ 
-  - smarty                        # The SmartyPants extension converts ASCII dashes, quotes and ellipses to their HTML entity equivalents https://python-markdown.github.io/extensions/smarty/
-  - tables                        # Pour les tableaux https://squidfunk.github.io/mkdocs-material/reference/data-tables/
+  - admonition                    # Boites d'avertissements  !!! info "ma remarque"
+  - toc:                          # Table des matières générée à partir des titres
+        permalink: "&lozf;"          # Ajoute un symbole lien hypertexte vers l'ancre du titre
+        toc_depth: 4                # Profondeur d'inclusion des titres dans la table des matières
+  - nl2br                         # Ajoute un retour à la ligne <br> après un saut de ligne simple
+  - mdx_breakless_lists           # Permet de commencer une liste sans saut de ligne en amont
+  - sane_lists                    # Même affichage de liste qu'Obsidian
+  - smarty                        # Convertit tirets, guillemets et points de suspension ASCII
+  - tables                        # Pour les tableaux
   # extensions de python-markdown https://facelessuser.github.io/pymdown-extensions/
-  - pymdownx.details              # plier/déplier les avertissements - admonition collapsable
+  - pymdownx.details              # plier/déplier les avertissements
   - pymdownx.caret                # texte ^^souligné^^ ou en ^exposant^.
   - pymdownx.mark                 # texte ==surligné==.
   - pymdownx.tilde                # texte ~~barré~~ ou en ~indice~.
-  - pymdownx.critic               # Pour du marquage et commentaires de révision de texte
-  - pymdownx.magiclink            # Reconnait automatiquement un lien, une adresse à partir de son URL et bien plus : https://facelessuser.github.io/pymdown-extensions/extensions/magiclink/
+  - pymdownx.critic               # marquage et commentaires de révision de texte
+  - pymdownx.magiclink            # Reconnait automatiquement un lien à partir de son URL
   - pymdownx.highlight            # Coloration syntaxique du code
   - pymdownx.inlinehilite         # pour  `#!python  <python en ligne>`
   - pymdownx.tasklist:            # Cases à cocher  - [ ]  et - [x]
@@ -117,7 +148,7 @@ plugins:
   - search
   - roamlinks 
   - mermaid2
-  - callouts # Pour la conversion des callouts d'Obsidian en admonitions de MkDocs https://pypi.org/project/mkdocs-callouts/
+  - callouts # Pour la conversion des callouts d'Obsidian en admonitions de MkDocs
   - git-revision-date-localized
   
   
@@ -148,7 +179,7 @@ extra:
 # Configuration de javascripts complémentaires
 extra_javascript:
   - javascripts/mathjax.js
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  # SUPPRIMÉ : polyfill.io (domaine compromis en 2024, il a servi à injecter du code malveillant)
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - https://unpkg.com/mermaid/dist/mermaid.min.js
   
