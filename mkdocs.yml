@@ -56,6 +56,7 @@ nav:
           - "Séquence 1": Co-enseignement/2ASSP/Sequence1.md
           - "Séquence 2": Co-enseignement/2ASSP/Sequence2.md
   - Maths-Français: Maths-Français/Première/index.md
+  - Suivi de classe: Suivi-de-classe.md
   - Ma météo intérieure: MaMeteoInterieure.md
 
 # Configuration du thème https://squidfunk.github.io/mkdocs-material/creating-your-site/#configuration
