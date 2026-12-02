@@ -142,7 +142,8 @@ markdown_extensions: # https://squidfunk.github.io/mkdocs-material/reference/abb
         generic: true
         smart_dollar: false  
   
-  
+  - md_in_html
+
 
 plugins:
   - search
